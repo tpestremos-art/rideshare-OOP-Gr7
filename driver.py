@@ -11,7 +11,6 @@ class DriverAccount:
             raise ValueError("Invalid Rating!")
         else:
             self.__ratings.append(new_rating)
-
             self.__total_trips += 1 
             self.__average_rating = sum(self.__ratings)/len(self.__ratings)
 
