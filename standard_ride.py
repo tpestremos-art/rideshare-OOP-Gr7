@@ -1,13 +1,16 @@
-import Ride
+from base_ride import Ride
+
+
 class StandardRide(Ride):
-    def __init__(self, distance_km: float) -> None:
-        super().__init__(distance_km=distance_km, is_completed=False)
-        self.name = "Standard Ride"
-        self.base_fare = 5.0
-        self.per_km_rate = 1.50
+    def __init__(self, distance_km):
+        super().__init__(distance_km)
+        self.__base_rate = 5.0
 
-    def calculate_fare(self) -> float:
-        return self.base_fare + self.distance_km * self.per_km_rate
+    def calculate_fare(self):
+        return self.__base_rate + 1.50 * self.distance_km
 
+    def start_ride(self):
+        print("Standard ride started.")
 
-
+    def complete_ride(self):
+        print(f"Standard ride completed. Distance: {self.distance_km} km | Fare: php{self.calculate_fare():.2f}")
